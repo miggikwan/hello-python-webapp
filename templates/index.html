@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello Python Web App</title>
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}" />
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/icon.svg') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>My First Python Web App</h1>
+      <p class="subtitle">Runs in your browser on laptop and phone.</p>
+
+      <form method="post" class="card">
+        <label for="name">Your name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Type your name"
+          value="{{ name }}"
+        />
+        <button type="submit">Say hello</button>
+      </form>
+
+      <p class="result">{{ greeting }}</p>
+    </main>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+  </body>
+  </html>
