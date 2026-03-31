@@ -20,6 +20,11 @@ def index():
     return render_template("index.html", greeting=greeting, name=name)
 
 
+@app.route("/about", methods=["GET"])
+def about():
+    return render_template("about.html")
+
+
 if __name__ == "__main__":
     # Use host 0.0.0.0 so phone on same Wi-Fi can access it.
     # Read PORT from environment for cloud deploy platforms.

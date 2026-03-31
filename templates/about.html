@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Hello Python Web App</title>
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}" />
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/icon.svg') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about" aria-current="page">About</a>
+      </nav>
+
+      <h1>About</h1>
+      <p class="subtitle">This is your second page, served by Flask.</p>
+      <div class="card">
+        <p>
+          You can now add more routes like <code>/contact</code> or <code>/help</code>.
+          Next step would be passing data from Python to the template.
+        </p>
+      </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+  </body>
+</html>
+
