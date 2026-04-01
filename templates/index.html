@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hello Python Web App</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="theme-color" content="#2563eb" />
     <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}" />
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/icon.svg') }}" />
@@ -12,8 +22,13 @@
   <body>
     <main class="container">
       <nav class="nav">
-        <a href="/" aria-current="page">Home</a>
-        <a href="/about">About</a>
+        <div class="nav-links">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/about">About</a>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          🌙
+        </button>
       </nav>
 
       <h1>My First Python Web App</h1>
