@@ -68,13 +68,26 @@ After deployment, open your Render URL on phone:
 - `static/sw.js` - service worker (basic offline caching)
 - `static/main.js` - registers service worker
 - `static/icons/icon.svg` - app icon
-- `db.py` + `hello_app.db` - SQLite stores each “Say hello” with a name (local file is gitignored)
+- `db.py` - Uses **SQLite** locally (`hello_app.db`, gitignored) and **PostgreSQL** on Render when `DATABASE_URL` is set
+- `render.yaml` - Provisions a free **Render PostgreSQL** database and injects `DATABASE_URL` into the web service
 
-**Render note:** On the free web service, the disk is **ephemeral**. Greetings are saved while the instance runs but can be **lost on redeploy** or when the service sleeps. For permanent data in production you would use a hosted database (e.g. Render PostgreSQL).
+**Local vs production:** With no `DATABASE_URL`, the app uses SQLite. On Render, `DATABASE_URL` points at Postgres so greetings **persist** across deploys and restarts.
+
+### First-time PostgreSQL on Render (Blueprint)
+
+1. Commit and push the updated `render.yaml` and `requirements.txt`.
+2. In the Render dashboard, open your **Blueprint** and click **Manual sync** / **Apply** (wording varies) so Render creates the `hello-db` database and wires `DATABASE_URL`.
+3. Wait for the web service to redeploy.
+
+If you already had a web service **without** a database, the sync may add Postgres and set the env var automatically. If anything fails, open your web service → **Environment** → confirm `DATABASE_URL` exists (from the linked Postgres instance).
+
+### Optional: use Postgres on your Mac
+
+Set `DATABASE_URL` to your database URL before `python app.py` (e.g. from Render’s **External Database URL** in the database dashboard, or a local Docker Postgres). The app will use Postgres whenever `DATABASE_URL` is set.
 
 ## Project structure
 
 - `app.py` - Flask app routes and logic
-- `db.py` - SQLite setup and queries
+- `db.py` - SQLite (local) or PostgreSQL (`DATABASE_URL`) setup and queries
 - `templates/index.html` - UI template
 - `static/style.css` - app styling
