@@ -68,10 +68,13 @@ After deployment, open your Render URL on phone:
 - `static/sw.js` - service worker (basic offline caching)
 - `static/main.js` - registers service worker
 - `static/icons/icon.svg` - app icon
+- `db.py` + `hello_app.db` - SQLite stores each “Say hello” with a name (local file is gitignored)
+
+**Render note:** On the free web service, the disk is **ephemeral**. Greetings are saved while the instance runs but can be **lost on redeploy** or when the service sleeps. For permanent data in production you would use a hosted database (e.g. Render PostgreSQL).
 
 ## Project structure
 
 - `app.py` - Flask app routes and logic
+- `db.py` - SQLite setup and queries
 - `templates/index.html` - UI template
 - `static/style.css` - app styling
-# hello-python-webapp

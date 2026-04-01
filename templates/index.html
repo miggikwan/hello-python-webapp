@@ -32,6 +32,20 @@
       </form>
 
       <p class="result">{{ greeting }}</p>
+
+      {% if history %}
+      <section class="history" aria-label="Recent greetings">
+        <h2 class="history-title">Recent hellos</h2>
+        <ul class="history-list">
+          {% for row in history %}
+          <li class="history-item">
+            <span class="history-message">{{ row.message }}</span>
+            <span class="history-meta">{{ row.name }} · {{ row.created_at[:16].replace('T', ' ') }} UTC</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
     </main>
     <script src="{{ url_for('static', filename='main.js') }}"></script>
   </body>
