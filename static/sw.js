@@ -1,7 +1,9 @@
-const CACHE_NAME = "hello-python-webapp-v3";
+const CACHE_NAME = "hello-python-webapp-v4";
 const URLS_TO_CACHE = [
   "/",
   "/about",
+  "/login",
+  "/admin",
   "/static/style.css",
   "/static/main.js",
   "/static/manifest.webmanifest",

@@ -16,3 +16,7 @@ services:
         fromDatabase:
           name: hello-db
           property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false

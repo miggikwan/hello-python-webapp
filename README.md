@@ -70,8 +70,18 @@ After deployment, open your Render URL on phone:
 - `static/icons/icon.svg` - app icon
 - `db.py` - Uses **SQLite** locally (`hello_app.db`, gitignored) and **PostgreSQL** on Render when `DATABASE_URL` is set
 - `render.yaml` - Provisions a free **Render PostgreSQL** database and injects `DATABASE_URL` into the web service
+- `/login` + `/admin` - Simple admin login (password) and admin page to delete/clear greetings
 
 **Local vs production:** With no `DATABASE_URL`, the app uses SQLite. On Render, `DATABASE_URL` points at Postgres so greetings **persist** across deploys and restarts.
+
+## Admin login setup (Render)
+
+Your Blueprint now defines:
+
+- `SECRET_KEY`: auto-generated (required for sessions)
+- `ADMIN_PASSWORD`: you set this in Render (required to log in)
+
+After you push these changes, go to Render → your web service → **Environment** and set `ADMIN_PASSWORD` to something strong, then redeploy.
 
 ### First-time PostgreSQL on Render (Blueprint)
 

@@ -96,7 +96,7 @@ def recent_greetings(limit: int = 10):
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    SELECT name, message, created_at
+                    SELECT id, name, message, created_at
                     FROM greetings
                     ORDER BY id DESC
                     LIMIT %s
@@ -107,7 +107,7 @@ def recent_greetings(limit: int = 10):
         finally:
             conn.close()
         return [
-            {"name": r[0], "message": r[1], "created_at": r[2]}
+            {"id": r[0], "name": r[1], "message": r[2], "created_at": r[3]}
             for r in rows
         ]
 
@@ -116,7 +116,7 @@ def recent_greetings(limit: int = 10):
     try:
         rows = conn.execute(
             """
-            SELECT name, message, created_at
+            SELECT id, name, message, created_at
             FROM greetings
             ORDER BY id DESC
             LIMIT ?
@@ -128,9 +128,48 @@ def recent_greetings(limit: int = 10):
 
     return [
         {
+            "id": row["id"],
             "name": row["name"],
             "message": row["message"],
             "created_at": row["created_at"],
         }
         for row in rows
     ]
+
+
+def delete_greeting(greeting_id: int) -> None:
+    if _using_postgres():
+        conn = _pg_connect()
+        try:
+            with conn.cursor() as cur:
+                cur.execute("DELETE FROM greetings WHERE id = %s", (greeting_id,))
+            conn.commit()
+        finally:
+            conn.close()
+        return
+
+    conn = sqlite3.connect(DATABASE_PATH)
+    try:
+        conn.execute("DELETE FROM greetings WHERE id = ?", (greeting_id,))
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def clear_greetings() -> None:
+    if _using_postgres():
+        conn = _pg_connect()
+        try:
+            with conn.cursor() as cur:
+                cur.execute("TRUNCATE TABLE greetings RESTART IDENTITY")
+            conn.commit()
+        finally:
+            conn.close()
+        return
+
+    conn = sqlite3.connect(DATABASE_PATH)
+    try:
+        conn.execute("DELETE FROM greetings")
+        conn.commit()
+    finally:
+        conn.close()

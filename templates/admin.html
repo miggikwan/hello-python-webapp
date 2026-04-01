@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Hello Python Web App</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "dark" || t === "light") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}" />
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/icon.svg') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <nav class="nav">
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/admin" aria-current="page">Admin</a>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          🌙
+        </button>
+      </nav>
+
+      <h1>Admin</h1>
+      <p class="subtitle">Delete individual greetings or clear the whole list.</p>
+
+      <div class="card">
+        <form method="post" action="/logout">
+          <button type="submit">Log out</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top: 12px">
+        <form method="post" action="/admin/clear" onsubmit="return confirm('Clear ALL greetings?');">
+          <button type="submit">Clear all greetings</button>
+        </form>
+      </div>
+
+      {% if history %}
+      <section class="history" aria-label="All greetings">
+        <h2 class="history-title">Latest greetings</h2>
+        <ul class="history-list">
+          {% for row in history %}
+          <li class="history-item">
+            <span class="history-message">{{ row.message }}</span>
+            <span class="history-meta">
+              #{{ row.id }} · {{ row.name }} · {{ row.created_at[:16].replace('T', ' ') }} UTC
+            </span>
+            <form method="post" action="/admin/delete/{{ row.id }}" onsubmit="return confirm('Delete this greeting?');">
+              <button type="submit">Delete</button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% else %}
+      <p class="subtitle">No greetings yet.</p>
+      {% endif %}
+    </main>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+  </body>
+</html>
+
